@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  // Di Prisma 7, jika Anda menggunakan prisma.config.ts, 
+  // baris 'url' di sini dikosongkan/dihapus karena akan dibaca dari config.
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String?  @unique
+  rosters   Roster[]
+  createdAt DateTime @default(now())
+}
+
+model Roster {
+  id              String        @id @default(cuid())
+  userId          String?
+  user            User?         @relation(fields: [userId], references: [id])
+  
+  // Data input dari user (disimpan dalam JSON agar fleksibel)
+  inputData       Json     
+  
+  // Hasil roster yang sudah di-generate
+  generatedResult Json?    
+  
+  // Informasi Pembayaran
+  orderId         String        @unique 
+  amount          Int
+  status          PaymentStatus @default(PENDING)
+  
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+// Tambahkan model Order jika memang masih dibutuhkan secara terpisah, 
+// tapi biasanya Roster + status sudah cukup. Jika ingin tetap ada:
+model Order {
+  id          String   @id @default(cuid())
+  userName    String
+  userEmail   String
+  rosterData  Json
+  amount      Int
+  status      String   @default("PENDING")
+  createdAt   DateTime @default(now())
+}
+
+enum PaymentStatus {
+  PENDING
+  PAID
+  EXPIRED
+  FAILED
+}
