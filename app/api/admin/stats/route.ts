@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 
-// 1. Definisikan interface agar TypeScript tenang
+// Definisikan tipe agar TypeScript tidak menebak-nebak
 interface StatData {
   date: string;
   count: number;
@@ -8,7 +8,7 @@ interface StatData {
 
 export async function GET() {
   try {
-    // 2. Data dummy yang sudah diformat (tidak perlu .reduce lagi)
+    // Data dummy langsung dalam bentuk array objek
     const statsData: StatData[] = [
       { date: "1 Feb", count: 5 },
       { date: "5 Feb", count: 12 },
@@ -19,10 +19,8 @@ export async function GET() {
       { date: "1 Mar", count: 30 },
     ];
 
-    // 3. Kembalikan response JSON yang valid
     return NextResponse.json(statsData);
   } catch (error) {
-    console.error("Fetch stats error:", error);
     return NextResponse.json(
       { error: "Gagal mengambil statistik" }, 
       { status: 500 }
