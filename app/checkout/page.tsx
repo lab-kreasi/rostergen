@@ -73,7 +73,7 @@ export default function CheckoutPage() {
   return (
     <div className="flex flex-col items-center justify-center min-h-screen gap-4">
       <h1 className="text-2xl font-bold">Checkout Roster</h1>
-      <p className="text-gray-600">Total Tagihan: Rp 15.000</p>
+      <p className="text-gray-600">Total Tagihan: Rp 25.000</p>
       
       <button 
         onClick={handlePay} 
