@@ -52,7 +52,7 @@ export default function RootLayout({
         <footer className="bg-white border-t border-gray-200 py-8">
           <div className="max-w-7xl mx-auto px-4 text-center">
             <p className="text-gray-500 text-sm">
-              &copy; {new Date().getFullYear()} RosterGen. Ditenagai oleh Next.js & NeonDB.
+              &copy; {new Date().getFullYear()} RosterGen oleh LabKreasi.my.id
             </p>
           </div>
         </footer>

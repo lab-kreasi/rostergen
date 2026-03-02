@@ -81,7 +81,7 @@ export default function HomePage() {
       <nav className="bg-white border-b border-gray-100 mb-8 sticky top-0 z-50">
         <div className="max-w-4xl mx-auto px-4 h-16 flex justify-between items-center">
           <div className="font-black text-indigo-600 text-xl tracking-tighter">
-            ROSTER<span className="text-gray-900">GEN</span>
+            Aplikasi Generator <span className="text-gray-900">Roster Pelajaran</span>
           </div>
           
           {/* Tautan ke Halaman Admin (Login dihandle di /admin/page.tsx) */}
